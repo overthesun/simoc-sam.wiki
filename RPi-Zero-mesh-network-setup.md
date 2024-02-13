@@ -8,7 +8,7 @@ To flash the SD card with the OS image:
   * Storage: select the SD card
 * Edit the configuration and set:
   * hostname: `samrpi1/2/3/N`
-  * user: `raspberry`
+  * user: `pi`
   * password: ...
   * select `Enable SSH`
 
@@ -20,7 +20,7 @@ To flash the SD card with the OS image:
   ```sh
   nmap -sn 192.168.0.0/24
   ```
-* SSH into the device with `ssh raspberry@rpi.zero.ip.addr`
+* SSH into the device with `ssh pi@rpi.zero.ip.addr`
 
 ## Setting up Batman
 
@@ -95,5 +95,5 @@ sudo batctl traceroute 172.27.0.2
 Other standard commands work, e.g.:
 ```sh
 ping 172.27.0.2
-ssh raspberry@172.27.0.2
+ssh pi@172.27.0.2
 ```
