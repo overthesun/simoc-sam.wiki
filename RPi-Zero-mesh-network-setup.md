@@ -79,9 +79,9 @@ To flash the SD card with the OS image:
 
 To check the connections:
 ```sh
-sudo ifconfig bat0
-sudo ifconfig wlan0
-sudo iwconfig
+ifconfig bat0
+ifconfig wlan0
+iwconfig
 
 sudo batctl o
 sudo batctl ping
