@@ -1,7 +1,5 @@
 This page includes notes about setting up, testing, and using MQTT.
 
-## Test setup instructions
-
 Mosquitto can be installed with the following commands:
 ```sh
 sudo apt install mosquitto  # installs the broker
