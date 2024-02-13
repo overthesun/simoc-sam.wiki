@@ -16,7 +16,10 @@ To flash the SD card with the OS image:
 
 * Attach the RPi Zero to the RPi 3 extension (a USB hub with Ethernet should work too)
 * Insert the SD card and connect the Ethernet cable
-* Boot the RPi and find its IP address from the router interface
+* Boot the RPi and find its IP address from the router interface or with a ping sweep, e.g.:
+  ```sh
+  nmap -sn 192.168.0.0/24
+  ```
 * SSH into the device with `ssh raspberry@rpi.zero.ip.addr`
 
 ## Setting up Batman
