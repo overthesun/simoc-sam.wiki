@@ -1,0 +1,96 @@
+## Create OS image
+
+To flash the SD card with the OS image:
+* Download, install, and launch the [latest version of the Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+* Select the following options and press next:
+  * Raspberry Pi Device: `RASPBERRY PI ZERO`
+  * Operating System: `RASPBERRY PI OS (LEGACY, 32 BIT)` (recommended)
+  * Storage: select the SD card
+* Edit the configuration and set:
+  * hostname: `samrpi1/2/3/N`
+  * user: `raspberry`
+  * password: ...
+  * select `Enable SSH`
+
+## Connect to the RPi Zero
+
+* Attach the RPi Zero to the RPi 3 extension (a USB hub with Ethernet should work too)
+* Insert the SD card and connect the Ethernet cable
+* Boot the RPi and find its IP address from the router interface
+* SSH into the device with `ssh raspberry@rpi.zero.ip.addr`
+
+## Setting up Batman
+
+* Install `batctl` with
+  ```sh
+  sudo apt-get install -y batctl
+  ```
+* Create the file `~/start-batman-adv.sh` with the following content:
+  ```sh
+  #!/bin/bash
+  # Tell batman-adv which interface to use
+  sudo batctl if add wlan0
+  # Activates the interfaces for batman-adv
+  sudo ifconfig wlan0 up
+  sudo ifconfig bat0 up # bat0 is created via the first command
+  ```
+* Make it executable
+  ```sh
+  chmod +x ~/start-batman-adv.sh
+  ```
+
+* Create the file `/etc/network/interfaces.d/wlan0` with the following content:
+  ```sh
+  auto wlan0
+  iface wlan0 inet manual
+  	mtu 1532 # Increase packet size to account for batman-adv header
+  	wireless-channel 1
+  	wireless-essid sam-mesh
+   	wireless-mode ad-hoc
+  	wireless-ap 02:12:34:56:78:9A # This pre-sets your CELL id
+  ```
+* Create the file `/etc/network/interfaces.d/bat0` whit the following content:
+  ```sh
+   auto bat0
+   iface bat0 inet static
+  	address 172.27.0.2
+  	netmask 255.255.0.0
+  	pre-up /usr/sbin/batctl if add wlan0 
+  ```
+* Change the IP `address` in the file above so that the last digit corresponds to the hostname (e.g. `samrpi4` -> `172.27.0.4`)
+* Ensure that the `batman-adv` kernel module is loaded at boot time:
+  ```sh
+  echo 'batman-adv' | sudo tee --append /etc/modules
+  ```
+* Stop the DHCP process from trying to manage the wireless lan interface:
+  ```sh
+  echo 'denyinterfaces wlan0' | sudo tee --append /etc/dhcpcd.conf
+  ```
+* Make sure the startup script gets called by adding the following to `/etc/rc.local` (use `sudo`):
+  ```sh
+  /home/pi/start-batman-adv.sh &
+  ```
+* Reboot
+
+## Troubleshooting
+
+To check the connections:
+```sh
+sudo ifconfig bat0
+sudo ifconfig wlan0
+sudo iwconfig
+
+sudo batctl o
+sudo batctl ping
+```
+
+To trace the route to another device:
+```sh
+sudo batctl traceroute 172.27.0.2
+```
+
+Other standard commands work, e.g.:
+```sh
+ping 172.27.0.2
+ssh raspberry@172.27.0.2
+```
