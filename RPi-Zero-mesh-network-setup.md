@@ -97,3 +97,8 @@ Other standard commands work, e.g.:
 ping 172.27.0.2
 ssh pi@172.27.0.2
 ```
+Note that attempting to `ping` a hostname directly doesn't work, unless you add the `.local` suffix:
+```sh
+ping samrpi1.local
+sudo batctl ping samrpi1.local
+```
