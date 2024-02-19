@@ -4,13 +4,25 @@ To flash the SD card with the OS image:
 * Download, install, and launch the [latest version of the Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 * Select the following options and press next:
   * Raspberry Pi Device: `RASPBERRY PI ZERO`
-  * Operating System: `RASPBERRY PI OS (LEGACY, 32 BIT)` (recommended)
+  * Operating System: `RASPBERRY PI OS (LEGACY, 32 BIT) (recommended)`
+    * If you already have an image, select `Use custom` instead
   * Storage: select the SD card
-* Edit the configuration and set:
+* `Would you like to apply OS customization settings?`
+  * Select `EDIT SETTINGS`
+* In the `GENERAL` tab set:
   * hostname: `samrpi1/2/3/N`
-  * user: `pi`
-  * password: ...
-  * select `Enable SSH`
+  * Username: `pi`
+  * Password: ...
+  * Configure wireless LAN (optional)
+  * Set locale settings (optional)
+* In the `SERVICES` tab set:
+  * `Enable SSH`
+  * `Use password authentication
+* `Would you like to apply OS customization settings?`
+  * Select `YES`
+* `Are you sure you want to continue?`
+  * Select `YES`
+* When it's done click on `CONTINUE` and remove the SD card
 
 ## Connect to the RPi Zero
 
