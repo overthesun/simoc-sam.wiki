@@ -79,10 +79,10 @@ To flash the SD card with the OS image:
   update_config=1
 
   network={
-       	ssid="NETWORKSSID"
-	scan_ssid=1
-	key_mgmt=WPA-PSK
-	psk="THEVERYSECRETPASSWORD"
+     ssid="NETWORKSSID"
+     scan_ssid=1
+     key_mgmt=WPA-PSK
+     psk="THEVERYSECRETPASSWORD"
   }
   ```
 
