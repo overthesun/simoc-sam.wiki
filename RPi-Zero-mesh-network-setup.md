@@ -65,7 +65,7 @@ To flash the SD card with the OS image:
   	wireless-channel 1
   	wireless-essid sam-mesh
    	wireless-mode ad-hoc
-  	wireless-ap 02:12:34:56:78:9A # This pre-sets your CELL id
+  	wireless-ap e4:5f:01:a1:93:90 # <-- Put the correct MAC address here
   ```
 * Create the file `/etc/network/interfaces.d/wlan1` with the following content:
   ```sh
