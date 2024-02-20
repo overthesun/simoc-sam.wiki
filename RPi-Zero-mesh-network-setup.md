@@ -73,6 +73,18 @@ To flash the SD card with the OS image:
   iface wlan1 inet dhcp
   wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
   ```
+* Edit the file `/etc/wpa_supplicant/wpa_supplicant.conf` with the following content:
+  ```sh
+  ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+  update_config=1
+
+  network={
+       	ssid="NETWORKSSID"
+	scan_ssid=1
+	key_mgmt=WPA-PSK
+	psk="THEVERYSECRETPASSWORD"
+  }
+  ```
 
 * Create the file `/etc/network/interfaces.d/bat0` whit the following content:
   ```sh
