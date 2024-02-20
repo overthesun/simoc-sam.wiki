@@ -67,6 +67,13 @@ To flash the SD card with the OS image:
    	wireless-mode ad-hoc
   	wireless-ap 02:12:34:56:78:9A # This pre-sets your CELL id
   ```
+* Create the file `/etc/network/interfaces.d/wlan1` with the following content:
+  ```sh
+  auto wlan1
+  iface wlan1 inet dhcp
+  wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
+  ```
+
 * Create the file `/etc/network/interfaces.d/bat0` whit the following content:
   ```sh
    auto bat0
