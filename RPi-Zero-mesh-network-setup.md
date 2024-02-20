@@ -48,6 +48,9 @@ To flash the SD card with the OS image:
   # Activates the interfaces for batman-adv
   sudo ifconfig wlan0 up
   sudo ifconfig bat0 up # bat0 is created via the first command
+  # Startup the wifi dongle (wlan1)
+  sudo ifdown wlan1
+  sudo ifup wlan1
   ```
 * Make it executable
   ```sh
