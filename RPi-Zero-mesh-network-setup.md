@@ -17,7 +17,8 @@ To flash the SD card with the OS image:
   * Set locale settings (optional)
 * In the `SERVICES` tab set:
   * `Enable SSH`
-  * `Use password authentication
+  * `Use password authentication`
+  * Click on `SAVE`
 * `Would you like to apply OS customization settings?`
   * Select `YES`
 * `Are you sure you want to continue?`
@@ -32,7 +33,7 @@ To flash the SD card with the OS image:
   ```sh
   nmap -sn 192.168.0.0/24
   ```
-* SSH into the device with `ssh pi@rpi.zero.ip.addr`
+* SSH into the device with `ssh pi@172.27.0.1` or `ssh pi@samrpi1.local`
 
 ## Setting up Batman
 
