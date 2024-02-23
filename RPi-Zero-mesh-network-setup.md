@@ -58,12 +58,12 @@ To flash the SD card with the OS image:
   ```sh
   auto wlan0
   iface wlan0 inet manual
-  	mtu 1532 # Increase packet size to account for batman-adv header
   	wireless-channel 1
   	wireless-essid sam-mesh
    	wireless-mode ad-hoc
-  	wireless-ap e4:5f:01:a1:93:90 # <-- Put the correct MAC address here
+  	wireless-ap e4:5f:01:a1:93:90
   ```
+  You might see a warning that says `"bat0: The MTU of interface wlan0 is too small (1500) to handle the transport of batman-adv packets."`.  This can be fixed by adding `mtu 1532` above (above `wireless-channel 1`, however on the RPi Zero it gives the error `"Error: mtu greater than device maximum."`.  Everything still works with an `mtu` of `1500`.
 * Create the file `/etc/network/interfaces.d/bat0` whit the following content:
   ```sh
    auto bat0
