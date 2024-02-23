@@ -35,7 +35,7 @@ To flash the SD card with the OS image:
   ```
 * SSH into the device with `ssh pi@172.27.0.1` or `ssh pi@samrpi1.local`
 
-## Setting up Batman
+## Setting up Batman on the RPi Zero
 
 * Install `batctl` with
   ```sh
@@ -49,16 +49,12 @@ To flash the SD card with the OS image:
   # Activates the interfaces for batman-adv
   sudo ifconfig wlan0 up
   sudo ifconfig bat0 up # bat0 is created via the first command
-  # Startup the wifi dongle (wlan1)
-  sudo ifdown wlan1
-  sudo ifup wlan1
   ```
 * Make it executable
   ```sh
   chmod +x ~/start-batman-adv.sh
   ```
-
-* Create the file `/etc/network/interfaces.d/wlan0` with the following content:
+* Create the file `/etc/network/interfaces.d/wlan0` with the following content (use `sudo`):
   ```sh
   auto wlan0
   iface wlan0 inet manual
@@ -67,6 +63,41 @@ To flash the SD card with the OS image:
   	wireless-essid sam-mesh
    	wireless-mode ad-hoc
   	wireless-ap e4:5f:01:a1:93:90 # <-- Put the correct MAC address here
+  ```
+* Create the file `/etc/network/interfaces.d/bat0` whit the following content:
+  ```sh
+   auto bat0
+   iface bat0 inet static
+  	address 172.27.0.250
+  	netmask 255.255.0.0
+  	pre-up /usr/sbin/batctl if add wlan0 
+  ```
+* Change the IP `address` in the file above so that the last digit corresponds to the hostname (e.g. `samrpi4` -> `172.27.0.4`)
+* Ensure that the `batman-adv` kernel module is loaded at boot time:
+  ```sh
+  echo 'batman-adv' | sudo tee --append /etc/modules
+  ```
+* Stop the DHCP process from trying to manage the wireless lan interface:
+  ```sh
+  echo 'denyinterfaces wlan0' | sudo tee --append /etc/dhcpcd.conf
+  ```
+* Make sure the startup script gets called by adding the following to `/etc/rc.local` (use `sudo`):
+  ```sh
+  /home/pi/start-batman-adv.sh &
+  ```
+* Reboot
+
+## Setting up `wlan1` on an RPi 4
+
+On an RPi 4, it is possible to connect a WiFi dongle to have an additional network interface (`wlan1`).  With this configuration, `wlan0` will still be used for the mesh network, whereas `wlan1` can be used to connect to a router and get internet access.
+
+* Insert the WiFi dongle (TP-Link TL-WN823N)
+* Follow the procedure above
+* Add the following lines at the end of `~/start-batman-adv.py`:
+  ```sh
+  # Startup the wifi dongle (wlan1)
+  sudo ifdown wlan1
+  sudo ifup wlan1
   ```
 * Create the file `/etc/network/interfaces.d/wlan1` with the following content:
   ```sh
@@ -86,29 +117,6 @@ To flash the SD card with the OS image:
      psk="THEVERYSECRETPASSWORD"
   }
   ```
-
-* Create the file `/etc/network/interfaces.d/bat0` whit the following content:
-  ```sh
-   auto bat0
-   iface bat0 inet static
-  	address 172.27.0.2
-  	netmask 255.255.0.0
-  	pre-up /usr/sbin/batctl if add wlan0 
-  ```
-* Change the IP `address` in the file above so that the last digit corresponds to the hostname (e.g. `samrpi4` -> `172.27.0.4`)
-* Ensure that the `batman-adv` kernel module is loaded at boot time:
-  ```sh
-  echo 'batman-adv' | sudo tee --append /etc/modules
-  ```
-* Stop the DHCP process from trying to manage the wireless lan interface:
-  ```sh
-  echo 'denyinterfaces wlan0' | sudo tee --append /etc/dhcpcd.conf
-  ```
-* Make sure the startup script gets called by adding the following to `/etc/rc.local` (use `sudo`):
-  ```sh
-  /home/pi/start-batman-adv.sh &
-  ```
-* Reboot
 
 ## Troubleshooting
 
