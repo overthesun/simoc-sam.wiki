@@ -1,0 +1,1 @@
+![SIMOC Logo](https://raw.githubusercontent.com/overthesun/simoc-web/master/src/assets/simoc-logo.svg)
