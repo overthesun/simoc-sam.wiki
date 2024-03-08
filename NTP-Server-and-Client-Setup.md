@@ -1,18 +1,17 @@
 ## Server Setup
 
-*Note*: The procedure below assumes that the NTP server node (`samrpi1`) can access the web, so it should be whitelisted to do so. It this is not possible, then another NTP server with web access should be set and then the NTP server on the `samrpi1` should point to it by setting it into the NTP config file (`/etc/ntpsec/ntp.conf`) via:
-```sh
-server <the web accessing machine> iburst
-```
-
-
 ### Install the NTP Server software
 ```sh
 sudo apt-get update
 sudo apt-get install ntp
 ```
 
-The server should already work without any particular configuration. In case you want to restrict the access only to the RPi 0 cluster edit the NTP configuration file (`/etc/ntpsec/ntp.conf`) and add the following line:
+The raspberry cluster NTP server node (`sambridge1`) cannot access the web, so it use another NTP server (webmail) which have web access. The NTP server on the `sambridge1` can point to it into the NTP config file (`/etc/ntpsec/ntp.conf`) via:
+```sh
+server webmail.samb2.space iburst
+```
+
+In case you want to restrict the access only to the RPi 0 cluster edit the NTP configuration file (`/etc/ntpsec/ntp.conf`) and add the following line:
 ```sh
 restrict 172.27.0.0 mask 255.255.255.0 nomodify notrap
 ```
