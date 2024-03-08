@@ -7,6 +7,8 @@ sudo apt install net-tools
 sudo apt install nmap
 sudo apt install avahi-utils
 sudo apt install -y docker-compose
+sudo apt  install tmux
+sudo apt  install htop
   ```
 Then proceed to install simoc-sam and simoc-web and their dependencies:
   ```sh
