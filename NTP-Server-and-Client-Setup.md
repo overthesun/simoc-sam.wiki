@@ -54,9 +54,9 @@ If `systemd-timesyncd` is active, edit its configuration file
 (`/etc/systemd/timesyncd.conf`) and add the following lines:
 ```sh
 [Time]
-NTP=172.27.0.1
+NTP=172.27.0.101
 ```
-where `172.27.0.1` is the IP of the NTP server.
+where `172.27.0.101` is the IP of the NTP server.
 
 After making the changes, restart the `systemd-timesyncd` service:
 ```sh
