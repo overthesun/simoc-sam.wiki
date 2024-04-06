@@ -35,9 +35,16 @@ server {
     location / {
         try_files $uri $uri/ /index.html;
     }
+
+    location /socket.io/ {
+        proxy_pass http://localhost:8081;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
 }
 ```
-The `server_name` must match the RPi `hostname`, the `root` dir the location of the `dist` dir.
+The `server_name` must match the RPi `hostname`, the `root` dir the location of the `dist` dir.  Make sure that the `proxy_pass` for the `/socket.io/` location uses the correct port, and that the `sioserver` lists `samrpi` (or whatever the hostname is) in the CORS allowed origins.
 
 Enable the `simoc_live` site:
 ```sh
@@ -61,7 +68,3 @@ sudo systemctl restart nginx
 ## Test from a PC
 
 Open the browser on `http://samrpi7/`.  If everything is ok it will load SIMOC web.
-
-## TODO
-
-Update configuration to handle socketio.
