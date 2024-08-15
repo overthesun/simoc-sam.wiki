@@ -102,6 +102,11 @@ Now, sign the CSR with the CA’s private key:
 
 `openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 3650`
 
+Then copy the generated files into the standard certificates mosquito directory and set the right permission:
+
+`sudo cp * /etc/mosquitto/certs/`
+`sudo chmod 644 /etc/mosquitto/certs/*`
+
 ## Step 4: Create the Client Certificates
 
 We’ll repeat a similar process for the client certificates:
@@ -115,6 +120,10 @@ Now, sign the client CSR:
 
 `openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out client.crt -days 3650`
 
+Then copy the generated client files to the remote machine (via scp for example) and put them again under the standard certificates mosquito directory, ex:
+
+`scp ca.* client.* pi@samrpi2:/etc/mosquitto/certs/`
+
 ## Step 5: Configure Mosquitto
 
 Now, we’ll tell Mosquitto to use these certificates for TLS. Open the Mosquitto configuration file:
@@ -123,23 +132,25 @@ vi /etc/mosquitto/mosquitto.conf
 
 And add the following lines:
 
-listener 8883 0.0.0.0
-cafile /home/ubuntu/certs/ca.crt
-certfile /home/ubuntu/certs/server.crt
-keyfile /home/ubuntu/certs/server.key
-require_certificate true
-
-
-The require_certificate true line means that the server will require clients to provide a valid certificate.
+`listener 8883 0.0.0.0`
+`cafile /etc/mosquitto/certs/ca.crt`
+`certfile /etc/mosquitto/certs/server.crt`
+`keyfile /etc/mosquitto/certs/server.key`
+`require_certificate true`
+`use_identity_as_username true`
+`tls_version tlsv1.3`
 
 Restart Mosquitto:
 
-sudo systemctl restart mosquitto
+`sudo systemctl restart mosquitto`
 
-## Step 6: Test the Configuration
+## ## Step 6: Test the Configuration
 
-Now, you can test the configuration with:
+Now, you can test the configuration:
 
-mosquitto_pub -h localhost -p 8883 --cafile ~/certs/ca.crt --cert ~/certs/client.crt --key ~/certs/client.key -t test -m "hello tls" -d
-mosquitto_sub -h localhost -p 8883 --cafile ~/certs/ca.crt --cert ~/certs/client.crt --k
+On the remote machine (ex: samrpi2)
+`mosquitto_pub -h mqtt.simoc.space -p 8883 --cafile /etc/mosquitto/certs/ca.crt --cert /etc/mosquitto/certs/client.crt --key /etc/mosquitto/certs/client.key -t test/topic -m "hello tls" -d`
+
+On the local machine:
+`mosquitto_sub -h mqtt.simoc.space -p 8883 --cafile /etc/mosquitto/certs/ca.crt --cert /etc/mosquitto/certs/client.crt --key /etc/mosquitto/certs/client.key -t test/topic -d`
 
