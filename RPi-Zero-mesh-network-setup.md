@@ -126,6 +126,7 @@ ifconfig bat0
 ifconfig wlan0
 iwconfig
 
+sudo batctl n
 sudo batctl o
 sudo batctl ping
 ```
