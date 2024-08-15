@@ -61,15 +61,15 @@ To create a simple publisher (this needs to be updated to handle disconnections)
 ```
 After publishing this message, the Python subscriber will print `sam/greenhouse/temperature: b'20'` and the `mosquitto_sub` will print `sam/greenhouse/temperature 20`.
 
-# Set Up a Mosquitto MQTT Broker Securely via Certificates
+## Set Up a Mosquitto MQTT Broker Securely via Certificates
 
-## Step 1: Install OpenSSL
+### Step 1: Install OpenSSL
 
 We’ll use OpenSSL to create our certificates. It’s probably already installed, but if not, you can install it with:
 
 `sudo apt-get install openssl -y`
 
-## Step 2: Create the Certificate Authority
+### Step 2: Create the Certificate Authority
 
 We’ll start by creating a directory to store our certificates, and then move into that directory:
 
@@ -86,7 +86,7 @@ With the private key, we’ll generate the root certificate:
 
 You’ll be asked for some information, which will be included in the certificate. The most important part is “Common Name”. It should be a name that identifies the CA.
 
-## Step 3: Create the Server Certificates
+### Step 3: Create the Server Certificates
 
 First, create the server private key:
 
@@ -107,7 +107,7 @@ Then copy the generated files into the standard certificates mosquito directory 
 `sudo cp * /etc/mosquitto/certs/`
 `sudo chmod 644 /etc/mosquitto/certs/*`
 
-## Step 4: Create the Client Certificates
+### Step 4: Create the Client Certificates
 
 We’ll repeat a similar process for the client certificates:
 
@@ -124,7 +124,7 @@ Then copy the generated client files to the remote machine (via scp for example)
 
 `scp ca.* client.* pi@samrpi2:/etc/mosquitto/certs/`
 
-## Step 5: Configure Mosquitto
+### Step 5: Configure Mosquitto
 
 Now, we’ll tell Mosquitto to use these certificates for TLS. Open the Mosquitto configuration file:
 
@@ -144,7 +144,7 @@ Restart Mosquitto:
 
 `sudo systemctl restart mosquitto`
 
-## ## Step 6: Test the Configuration
+### Step 6: Test the Configuration
 
 Now, you can test the configuration:
 
