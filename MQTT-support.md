@@ -105,6 +105,7 @@ Now, sign the CSR with the CA’s private key:
 Then copy the generated files into the standard certificates mosquito directory and set the right permission:
 
 `sudo cp * /etc/mosquitto/certs/`
+
 `sudo chmod 644 /etc/mosquitto/certs/*`
 
 ### Step 4: Create the Client Certificates
@@ -112,6 +113,7 @@ Then copy the generated files into the standard certificates mosquito directory 
 We’ll repeat a similar process for the client certificates:
 
 `openssl genrsa -out client.key 2048`
+
 `openssl req -new -key client.key -out client.csr`
 
 Make sure the common name is different from the one you used for the server.
@@ -134,10 +136,15 @@ And add the following lines:
 
 `listener 8883 0.0.0.0`
 `cafile /etc/mosquitto/certs/ca.crt`
+
 `certfile /etc/mosquitto/certs/server.crt`
+
 `keyfile /etc/mosquitto/certs/server.key`
+
 `require_certificate true`
+
 `use_identity_as_username true`
+
 `tls_version tlsv1.3`
 
 Restart Mosquitto:
