@@ -145,3 +145,6 @@ Note that attempting to `ping` a hostname directly doesn't work, unless you add 
 ping samrpi1.local
 sudo batctl ping samrpi1.local
 ```
+
+In caase you get problems like: SIOCSIFFLAGS: Operation not possible due to RF-kill
+it can be solved by a: sudo rfkill unblock all
