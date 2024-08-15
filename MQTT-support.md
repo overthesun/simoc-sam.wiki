@@ -103,18 +103,17 @@ Now, sign the CSR with the CA’s private key:
 `openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 3650`
 
 Then copy the generated files into the standard certificates mosquito directory and set the right permission:
-
-`sudo cp * /etc/mosquitto/certs/`
-
-`sudo chmod 644 /etc/mosquitto/certs/*`
-
+```sh
+sudo cp * /etc/mosquitto/certs/
+sudo chmod 644 /etc/mosquitto/certs/*
+```
 ### Step 4: Create the Client Certificates
 
 We’ll repeat a similar process for the client certificates:
-
-`openssl genrsa -out client.key 2048`
-
-`openssl req -new -key client.key -out client.csr`
+```sh
+openssl genrsa -out client.key 2048
+openssl req -new -key client.key -out client.csr
+```
 
 Make sure the common name is different from the one you used for the server.
 
@@ -133,19 +132,15 @@ Now, we’ll tell Mosquitto to use these certificates for TLS. Open the Mosquitt
 vi /etc/mosquitto/mosquitto.conf
 
 And add the following lines:
-
-`listener 8883 0.0.0.0`
-`cafile /etc/mosquitto/certs/ca.crt`
-
-`certfile /etc/mosquitto/certs/server.crt`
-
-`keyfile /etc/mosquitto/certs/server.key`
-
-`require_certificate true`
-
-`use_identity_as_username true`
-
-`tls_version tlsv1.3`
+```sh
+listener 8883 0.0.0.0
+cafile /etc/mosquitto/certs/ca.crt
+certfile /etc/mosquitto/certs/server.crt
+keyfile /etc/mosquitto/certs/server.key
+require_certificate true
+use_identity_as_username true
+tls_version tlsv1.3
+```
 
 Restart Mosquitto:
 
