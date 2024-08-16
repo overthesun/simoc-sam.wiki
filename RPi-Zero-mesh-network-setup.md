@@ -81,8 +81,11 @@ To flash the SD card with the OS image:
   ```sh
   echo 'denyinterfaces wlan0' | sudo tee --append /etc/dhcpcd.conf
   ```
-* Make sure the startup script gets called by adding the following to `/etc/rc.local` (use `sudo`):
+* Make sure the IPs in `bat0` are updated and the startup script called by adding the following to `/etc/rc.local` (use `sudo`):
   ```sh
+  # check/update bat0 IP
+  python3 /home/pi/simoc-sam/simoc-sam.py fix-ip
+
   /home/pi/start-batman-adv.sh &
   ```
 * Reboot
