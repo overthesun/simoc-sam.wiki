@@ -64,7 +64,7 @@ To flash the SD card with the OS image:
   	wireless-ap e4:5f:01:a1:93:90
   ```
   You might see a warning that says `"bat0: The MTU of interface wlan0 is too small (1500) to handle the transport of batman-adv packets."`.  This can be fixed by adding `mtu 1532` above (above `wireless-channel 1`, however on the RPi Zero it gives the error `"Error: mtu greater than device maximum."`.  Everything still works with an `mtu` of `1500`.
-* Create the file `/etc/network/interfaces.d/bat0` whit the following content:
+* Create the file `/etc/network/interfaces.d/bat0` with the following content:
   ```sh
    auto bat0
    iface bat0 inet static
@@ -150,5 +150,5 @@ ping samrpi1.local
 sudo batctl ping samrpi1.local
 ```
 
-In caase you get problems like: SIOCSIFFLAGS: Operation not possible due to RF-kill
+In case you get problems like: SIOCSIFFLAGS: Operation not possible due to RF-kill
 it can be solved by a: sudo rfkill unblock all
