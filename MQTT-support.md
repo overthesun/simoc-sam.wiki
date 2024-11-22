@@ -160,16 +160,22 @@ On the local machine:
 
 It is possible to connect directly to a mosquitto brocker via websocket
 The configuration must be done as:
+```sh
 listener 8081
 protocol websockets
 allow_anonymous true
+```
 in the  /etc/mosquitto/mosquitto.conf file
+
 So far only the unsecure connection was working
 Then restart the server as usual.
 
 For testing mosquitto cannot be used. You need to install the mqtt cli this way:
+```sh
 wget https://github.com/hivemq/mqtt-cli/releases/download/v4.34.0/mqtt-cli-4.34.0.deb
 sudo apt install ./mqtt-cli-4.34.0.deb
+```
 
-then you can a command like this for testing:
-mqtt sub -t lunares/# -h localhost -p 8081 -v -ws
+then you can use a command like this for testing:
+
+`mqtt sub -t lunares/# -h localhost -p 8081 -v -ws`
