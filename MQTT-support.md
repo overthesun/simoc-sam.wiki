@@ -156,3 +156,20 @@ On the remote machine (ex: samrpi2)
 On the local machine:
 `mosquitto_sub -h mqtt.simoc.space -p 8883 --cafile /etc/mosquitto/certs/ca.crt --cert /etc/mosquitto/certs/client.crt --key /etc/mosquitto/certs/client.key -t test/topic -d`
 
+## Set Up a Mosquitto MQTT Broker for direct websocket connection
+
+It is possible to connect directly to a mosquitto brocker via websocket
+The configuration must be done as:
+listener 8081
+protocol websockets
+allow_anonymous true
+in the  /etc/mosquitto/mosquitto.conf file
+So far only the unsecure connection was working
+Then restart the server as usual.
+
+For testing mosquitto cannot be used. You need to install the mqtt cli this way:
+wget https://github.com/hivemq/mqtt-cli/releases/download/v4.34.0/mqtt-cli-4.34.0.deb
+sudo apt install ./mqtt-cli-4.34.0.deb
+
+then you can a command like this for testing:
+mqtt sub -t lunares/# -h localhost -p 8081 -v -ws
