@@ -20,7 +20,7 @@ Here we want to connect to the RPi4 from a PC.  In order to access the RPi4, we 
    (`user` must exist on the server, and you need to know the password. It can be a different user.)
 3. From the server, connect to the RPi4:
    ```console
-   ssh user@localhost -p 10000
+   ssh -o ServerAliveInterval=60 user@localhost -p 10000
    ```
 
 ## Automate SSH tunnel creation with `autossh`
@@ -46,19 +46,20 @@ In order to automatically set up the tunnel when the RPi4 boots:
    ```ini
    [Unit]
    Description=AutoSSH Tunnel Service
-   After=network.target
+   After=network-online.target
+   Wants=network-online.target
 
    [Service]
-   User=pi
+   User=user
    Environment="AUTOSSH_GATETIME=0"
    ExecStart=/usr/bin/autossh -M 0 -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -N -R 10000:localhost:22 user@server_address
    Restart=always
-   RestartSec=10
+   RestartSec=20
 
    [Install]
    WantedBy=multi-user.target
    ```
-   (Remember to update the `user` and `server_address`.)
+   (Remember to update the two `user`s and the `server_address`.)
 5. Enable, start, and check the status of the service:
    ```console
    sudo systemctl daemon-reload
@@ -73,6 +74,6 @@ In order to automatically set up the tunnel when the RPi4 boots:
 
 7. If everything worked you will be able to connect to the RPi4 from the server using:
    ```console
-   ssh user@localhost -p 10000
+   ssh -o ServerAliveInterval=60 user@localhost -p 10000
    ```
    as described in the previous section.
