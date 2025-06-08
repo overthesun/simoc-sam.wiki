@@ -1,76 +1,134 @@
-## Server Setup
+## Introduction
 
-### Install the NTP Server software
+In order to update and sync the time on all the devices in the mesh network setup, we will need to:
+* Configure all the RPi 0s in the mesh to get their time from the RPi 4;
+* Configure the RPi 4 to get its time from the Internet, and run an NTP server for the RPi 0s.
+
+
+
+## Server Setup (RPi 4)
+
+On the RPi 4 we will run `chrony` as NTP server.  Make sure there are no other NTP services running (`systemd-timesyncd`, `ntp`, `ntpsec`, `ntpd`).  If there are, stop them and remove them, e.g.:
 ```sh
-sudo apt-get update
-sudo apt-get install ntp
+sudo systemctl stop ntpsec
+sudo systemctl disable ntpsec
+sudo apt remove ntpsec
 ```
 
-The raspberry cluster NTP server node (`sambridge1`) cannot access the web, so it use another NTP server (webmail) which have web access. The NTP server on the `sambridge1` can point to it into the NTP config file (`/etc/ntpsec/ntp.conf`) via:
+Install `chrony`:
 ```sh
-server webmail.samb2.space iburst
+sudo apt install chrony
 ```
 
-In case you want to restrict the access only to the RPi 0 cluster edit the NTP configuration file (`/etc/ntpsec/ntp.conf`) and add the following line:
+Edit `/etc/chrony/chrony.conf` to allow the RPi 0s to query the server:
 ```sh
-restrict 172.27.0.0 mask 255.255.255.0 nomodify notrap
+sudo vim /etc/chrony/chrony.conf
+```
+and add this at the end:
+```sh
+# Allow hosts in the mesh network to query time
+allow 172.27.0.0/24
 ```
 
-
-### Start NTP Service
-
-After making changes, start the NTP service to apply the configuration:
+Restart the `chrony` service and check that everything is working:
 ```sh
-sudo service ntp start
+sudo systemctl restart chrony
+chronyc sources
+chronyc tracking
 ```
 
-Check the status of the NTP server to ensure it is running:
+Verify the connected clients (will only show `localhost` now, but will show the RPi 0 later):
 ```sh
-sudo service ntp status
+$ sudo chronyc clients
+Hostname                      NTP   Drop Int IntL Last     Cmd   Drop Int  Last
+===============================================================================
+localhost                       0      0   -   -     -       5      0  -4    19
 ```
 
-
-### Set the Timezone, Date, and Time
+Set the timezone and use `date` and `timedatectl` to verify that both the `Time zone` and the date/time are set correctly:
 ```sh
-sudo timedatectl set-timezone America/Phoenix
+$ sudo timedatectl set-timezone America/Phoenix
+$ date
+Sun Jun  8 15:37:26 MST 2025
+$ timedatectl
+               Local time: Sun 2025-06-08 15:37:33 MST
+           Universal time: Sun 2025-06-08 22:37:33 UTC
+                 RTC time: n/a
+                Time zone: America/Phoenix (MST, -0700)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
 ```
-Run `timedatectl` and `date` to verify that both
-the "Time zone" and the date/time are set correctly.
 
-
----------------------------------------
 
 
 ## Client setup
 
 ### Setup the NTP Client software
 
-On the RPi 0 nodes, check the current status of `systemd-timesyncd`:
+On the RPi 0 nodes, check the current status of `systemd-timesyncd` and enable it if it's disabled:
 ```sh
 sudo systemctl status systemd-timesyncd
+sudo systemctl enable systemd-timesyncd
 ```
 
-If `systemd-timesyncd` is active, edit its configuration file
-(`/etc/systemd/timesyncd.conf`) and add the following lines:
+If `systemd-timesyncd` is active, edit `/etc/systemd/timesyncd.conf`:
+```sh
+sudo vim /etc/systemd/timesyncd.conf
+```
+and add the following lines:
 ```sh
 [Time]
-NTP=172.27.0.101
+# assume mesh setup and try to connect to the bridge first
+NTP=172.27.0.101 sambridge1
+# if there is no bridge, we might have direct Internet access, so use that
+FallbackNTP=0.debian.pool.ntp.org 1.debian.pool.ntp.org 2.debian.pool.ntp.org 3.debian.pool.ntp.org
 ```
-where `172.27.0.101` is the IP of the NTP server.
+This will try to connect to the `sambridge` using its IP first and then hostname, and then fallback to public servers in case the RPi 0 is not in a mesh but directly connected to internet.
 
 After making the changes, restart the `systemd-timesyncd` service:
 ```sh
 sudo systemctl restart systemd-timesyncd
 ```
-and verify the synchronization status:
+
+Set the timezone and use `date` and `timedatectl` to verify that both the `Time zone` and the date/time are set correctly:
+If needed, set the timezone with
 ```sh
-timedatectl status
+$ sudo timedatectl set-timezone America/Phoenix
+$ date
+Sun Jun  8 15:42:58 MST 2025
+$ timedatectl 
+               Local time: Sun 2025-06-08 15:42:59 MST
+           Universal time: Sun 2025-06-08 22:42:59 UTC
+                 RTC time: n/a
+                Time zone: America/Phoenix (MST, -0700)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
 ```
 
+You can also use `journalctl -u systemd-timesyncd` to check the logs.
 
-### Set the Timezone, Date, and Time
+
+## Final checks
+
+Once all the RPi 0s are set up, check the list of clients on the RPi 4:
 ```sh
-sudo timedatectl set-timezone America/Phoenix
+$ sudo chronyc clients
+Hostname                      NTP   Drop Int IntL Last     Cmd   Drop Int  Last
+===============================================================================
+localhost                       0      0   -   -     -       7      0  10   21m
+172.27.0.1                      8      0   8   -   919       0      0   -     -
+172.27.0.2                      4      0   6   -   101       0      0   -     -
+172.27.0.3                      3      0   6   -    14       0      0   -     -
+172.27.0.4                      1      0   -   -    22       0      0   -     -
 ```
-Run `timedatectl` and `date` to verify that both
-the "Time zone" and the date/time are set correctly.
+
+It should now show all four clients.
+
+In addition, make sure that:
+* you both (re)started and enabled `systemd-timesyncd` on the RPi 0s;
+* the `Time zone` is set correctly on all the RPis;
+* `System clock synchronized` shows `Yes` and `NTP service` shows `active` in `timedatectl` on all the RPis;
+* there are no errors in the logs (`sudo systemctl status systemd-timesyncd` and `journalctl -u systemd-timesyncd`);
+* no other NTP services are installed/running on the RPis.
