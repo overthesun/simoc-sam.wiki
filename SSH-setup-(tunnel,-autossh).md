@@ -55,6 +55,8 @@ In order to automatically set up the tunnel when the RPi4 boots:
    ExecStart=/usr/bin/autossh -M 0 -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -N -R 10000:localhost:22 user@server_address
    Restart=always
    RestartSec=20
+   # restart indefinitely
+   StartLimitIntervalSec=0
 
    [Install]
    WantedBy=multi-user.target
