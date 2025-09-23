@@ -34,7 +34,7 @@
   - On your PC (Linux/WSL)
     - `git clone https://github.com/overthesun/simoc-web.git`
     - `cd simoc-web`
-    - `git fetch upstream direct-to-live`
+    - `git fetch origin direct-to-live`
     - `git switch direct-to-live`
     - `python3 simoc-web.py setup` (Ctrl+c if it wants to copy the dir)
     - `scp -r dist pi@rpi1.local:/home/pi`
