@@ -17,16 +17,38 @@ After installing the **Raspberry Pi Imager**, open it and select:
 * **Storage**: select the `SD card`
   * The SD card should have at least 16GB of storage to ensure proper installation and operation of SIMOC Live.
 
+<img width="812" height="609" alt="Select the following options" src="https://github.com/user-attachments/assets/1876b28f-9003-45f9-8f72-1ccdedf570d8" />
+
+
 ## Customization
 
 After clicking on the `NEXT` button, select `EDIT SETTINGS`.
 
-In the general tab enter:
-* an hostname like `habnameN` (e.g. `sam1`):
-  * the `habname` should match the name of your habitat, be all lowercase without spaces or symbols, and end with a number (e.g. `sam1`, `lunares1`, `mdrs1`, etc.)
+<img width="812" height="609" alt="Click on EDIT SETTINGS" src="https://github.com/user-attachments/assets/bc9c39af-c5b1-49e5-8291-8270858addfc" />
+
+In the **General** tab:
+* Set hostname:
+  * enter `habnameN` where `habname` should match the name of your habitat, be all lowercase without spaces or symbols, and end with a number (e.g. `sam1`, `lunares1`, `mdrs1`, etc.)
   * if you only have an array, use the number `1` (e.g. `sam1`), if you have multiple arrays use `1`, `2`, etc. (e.g. `sam1`, `sam2`, etc.)
-* the `SSID` and `Password` of the WiFi network in your hab
-* the `Time zone` that matches your location
+* Set username and password:
+  * the **username** must be `pi`
+  * you can pick any **password**
+* Configure wireless LAN:
+  * enter the `SSID` and `Password` of the WiFi network in your hab
+* Set locale settings:
+  * enter the `Time zone` that matches your location
+  * enter `us` as keyboard layout
+
+<img width="668" height="852" alt="Update the settings" src="https://github.com/user-attachments/assets/17d647ea-efab-4302-80d9-764133da66ce" />
+
+In the **Services** tab:
+* Check "Enable SSH"
+* Select "Use password authentication"
+
+<img width="668" height="586" alt="Enable password-based SSH authentication" src="https://github.com/user-attachments/assets/a06361c2-bc04-4050-9222-3a6655a4f6a3" />
+
+**Note**: enabling SSH with password authentication will allow remote access to the sensor array.  If you leave the default password or if you pick a weak password, you risk exposing the sensor array and other machines in your network to attacks.  Pick a strong password in the "Set username and password", and write it down.  If needed, you might be asked to share it with the SIMOC team so that we can access the sensor array remotely to perform checks and maintenance.  If you would rather use the public-key authentication and/or if you have any security-related concerns about the configuration, contact the SIMOC team.
+
 
 Click on `SAVE`, and then `YES`.
 
@@ -34,8 +56,12 @@ Click on `SAVE`, and then `YES`.
 
 When asked if you sure you want to continue, click on `YES`.  This will erase all the contents of the SD card and burn the image you selected (`wba.iso`).
 
+<img width="812" height="609" alt="Click on YES" src="https://github.com/user-attachments/assets/29d5f6ca-3418-4651-b40f-41557d6ffb77" />
+
 ## SD Card installation
 
 Once it's done, you can click on `CONTINUE` and then remove the SD card.
+
+<img width="549" height="206" alt="Click on CONTINUE and remove the SD card" src="https://github.com/user-attachments/assets/11c81ccc-fa10-464a-9872-fb4754f86c69" />
 
 Insert the SD Card in the Raspberry Pi Zero 2 and then power it on.  If you did everything correctly, it will start collecting data and transmitting them to mission control.
