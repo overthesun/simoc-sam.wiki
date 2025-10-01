@@ -65,3 +65,7 @@ Once it's done, you can click on `CONTINUE` and then remove the SD card.
 <img width="549" height="206" alt="Click on CONTINUE and remove the SD card" src="https://github.com/user-attachments/assets/11c81ccc-fa10-464a-9872-fb4754f86c69" />
 
 Insert the SD Card in the Raspberry Pi Zero 2 and then power it on.  If you did everything correctly, it will start collecting data and transmitting them to mission control.
+
+## Troubleshooting
+
+If you have any issues or questions you can contact the SIMOC team via email or ask on [the SIMOC Discord](https://discord.gg/WjjexqsGUB).
