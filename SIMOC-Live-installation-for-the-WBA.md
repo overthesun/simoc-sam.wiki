@@ -38,9 +38,12 @@ In the **General** tab:
   * you can pick any **password**
 * Configure wireless LAN:
   * enter the `SSID` and `Password` of the WiFi network in your hab
+  * this will allow the sensor arrays to send data to our servers
 * Set locale settings:
   * enter the `Time zone` that matches your location
   * enter `us` as keyboard layout
+
+**Note:** write down the **hostname** and **password** you used.  You might need these later.
 
 <img width="668" height="852" alt="Update the settings" src="https://github.com/user-attachments/assets/17d647ea-efab-4302-80d9-764133da66ce" />
 
@@ -68,6 +71,8 @@ Once it's done, you can click on `CONTINUE` and then remove the SD card.
 <img width="549" height="206" alt="Click on CONTINUE and remove the SD card" src="https://github.com/user-attachments/assets/11c81ccc-fa10-464a-9872-fb4754f86c69" />
 
 Insert the SD Card in the Raspberry Pi Zero 2 and then power it on.  If you did everything correctly, it will start collecting data and transmitting them to mission control.
+
+---
 
 ## Troubleshooting
 
