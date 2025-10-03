@@ -5,14 +5,17 @@ The installation should take less than half an hour (depending on your Internet 
 ## Preparation
 
 Before you start:
-* Download the [WBA ISO image](https://drive.google.com/file/d/10HS0Tiw9b9NvDVLdqL3034lusG4vXY5S/view?usp=sharing)
+* Determine if you have a **Raspberry Pi Zero 2** or **Raspberry Pi Zero**:
+  * Most of you should have a **Raspberry Pi Zero 2**. The [Raspberry Pi Zero 2](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/) has a black square SiP and a silver WiFi module, whereas the [Raspberry Pi Zero](https://www.raspberrypi.com/products/raspberry-pi-zero-w/) only has a black square SiP.  The model name is also written at the bottom.
+* Download the ISO image:
+  * Download the [WBA 64 bit ISO image](https://drive.google.com/file/d/10HS0Tiw9b9NvDVLdqL3034lusG4vXY5S/view?usp=drive_link) if you have a **Raspberry Pi Zero 2**, or
+  * Download the [WBA 32 bit ISO image](https://drive.google.com/file/d/1hG2dCuhzXL7HEVFcIZSc3hy7GtbPJyVd/view?usp=drive_link) if you have a  **Raspberry Pi Zero**
 * Download the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and install it
 
 ## Image selection
 
 After installing the **Raspberry Pi Imager**, open it and select:
 * **Raspberry Pi Device**: `RASPBERRY PI ZERO 2 W` (or `RASPBERRY PI ZERO` if you have that)
-  * The [Raspberry Pi Zero 2](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/) has a black square SiP and a silver WiFi module, whereas the [Raspberry Pi Zero](https://www.raspberrypi.com/products/raspberry-pi-zero-w/) only has a black square SiP.  The model name is also written at the bottom.
 * **Operating System**: select `Use custom` at the bottom of the list and then the image you downloaded (`wba.iso`)
 * **Storage**: select the `SD card`
   * The SD card should have at least 16GB of storage to ensure proper installation and operation of SIMOC Live.
