@@ -74,8 +74,34 @@ Insert the SD Card in the Raspberry Pi Zero 2 and then power it on.  If you did 
 
 You can now send an email to the SIMOC team with the **hostname** you used so that we can let you know if we are receiving your data and enable your dashboard.
 
+If you have any issues or questions you can contact the SIMOC team via email or ask on [the SIMOC Discord](https://discord.gg/WjjexqsGUB).
+
 ---
 
 ## Troubleshooting
 
-If you have any issues or questions you can contact the SIMOC team via email or ask on [the SIMOC Discord](https://discord.gg/WjjexqsGUB).
+### Pinging the array
+* Check if you can ping the sensor array.  If you used e.g. `sam1` as hostname, try:
+  ```
+  ping sam1.local
+  ```
+* If the ping fails, you can try to find the IP of the sensor array from your router administration page and ping that -- sometimes it takes a bit before the hostname is recognized.
+* If the sensor array doesn't show up in your router administration page, you might have entered the wrong SSID/password
+
+### Accessing the local SIMOC Live dashboard
+* If you can ping the sensor array, you can try to access the local dashboard by opening a browser on a PC connected to the same network and navigating to http://ip-of-the-array/ (use the IP that you saw when you pinged the sensor array).
+
+### Connecting to the array
+* If you can ping the array, you can try to SSH into it by doing:
+  ```
+  ssh pi@sam1.local
+  ```
+  or
+  ```
+  ssh pi@ip-of-the-array
+  ```
+* Once you are in, you can try the following command to see if there are any issues:
+  ```
+  sam services-info
+  ```
+* The command will report any issue and give you commands you can execute to inspect the logs.
