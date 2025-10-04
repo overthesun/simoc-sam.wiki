@@ -72,6 +72,8 @@ Once it's done, you can click on `CONTINUE` and then remove the SD card.
 
 Insert the SD Card in the Raspberry Pi Zero 2 and then power it on.  If you did everything correctly, it will start collecting data and transmitting them to mission control.
 
+You can now send an email to the SIMOC team with the **hostname** you used so that we can let you know if we are receiving your data and enable your dashboard.
+
 ---
 
 ## Troubleshooting
